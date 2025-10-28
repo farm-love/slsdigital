@@ -92,19 +92,6 @@ function GeometricShape({ position, type, color, scale = 1, speed = 1 }: Geometr
     }
   });
 
-  const ShapeComponent = useMemo(() => {
-    switch (type) {
-      case 'box':
-        return Box;
-      case 'torus':
-        return Torus;
-      case 'octahedron':
-        return Octahedron;
-      default:
-        return Sphere;
-    }
-  }, [type]);
-
   return (
     <Float
       speed={speed}
@@ -112,18 +99,62 @@ function GeometricShape({ position, type, color, scale = 1, speed = 1 }: Geometr
       floatIntensity={0.5}
     >
       <mesh ref={meshRef} position={position} scale={scale}>
-        <ShapeComponent args={type === 'torus' ? [0.6, 0.2, 16, 32] : [1, 32, 32]}>
-          <MeshDistortMaterial
-            color={color}
-            attach="material"
-            distort={0.4}
-            speed={2}
-            roughness={0.2}
-            metalness={0.8}
-            emissive={color}
-            emissiveIntensity={0.3}
-          />
-        </ShapeComponent>
+        {type === 'box' && (
+          <Box args={[1, 1, 1]}>
+            <MeshDistortMaterial
+              color={color}
+              attach="material"
+              distort={0.4}
+              speed={2}
+              roughness={0.2}
+              metalness={0.8}
+              emissive={color}
+              emissiveIntensity={0.3}
+            />
+          </Box>
+        )}
+        {type === 'torus' && (
+          <Torus args={[0.6, 0.2, 16, 32]}>
+            <MeshDistortMaterial
+              color={color}
+              attach="material"
+              distort={0.4}
+              speed={2}
+              roughness={0.2}
+              metalness={0.8}
+              emissive={color}
+              emissiveIntensity={0.3}
+            />
+          </Torus>
+        )}
+        {type === 'octahedron' && (
+          <Octahedron args={[1, 0]}>
+            <MeshDistortMaterial
+              color={color}
+              attach="material"
+              distort={0.4}
+              speed={2}
+              roughness={0.2}
+              metalness={0.8}
+              emissive={color}
+              emissiveIntensity={0.3}
+            />
+          </Octahedron>
+        )}
+        {type === 'sphere' && (
+          <Sphere args={[1, 32, 32]}>
+            <MeshDistortMaterial
+              color={color}
+              attach="material"
+              distort={0.4}
+              speed={2}
+              roughness={0.2}
+              metalness={0.8}
+              emissive={color}
+              emissiveIntensity={0.3}
+            />
+          </Sphere>
+        )}
       </mesh>
     </Float>
   );
